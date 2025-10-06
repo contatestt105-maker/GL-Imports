@@ -393,7 +393,7 @@ checkoutForm.addEventListener('submit', async (e) => {
         message += `\n📝 *Observações:* ${notes}`;
     }
     
-    const whatsappUrl = `https://wa.me/5588992168480?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/5588921684808?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
     
     // Limpar carrinho

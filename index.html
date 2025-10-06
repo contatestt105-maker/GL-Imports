@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GL Imports - Perfumes Importados</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Mobile -->
+    <header class="header">
+        <button class="menu-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <div class="logo-container">
+            <img src="logo.png" alt="GL Imports" class="logo">
+            <span class="logo-text">GL Imports</span>
+        </div>
+        
+        <button class="cart-btn" id="cartBtn">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </header>
+
+    <!-- Menu Lateral -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <nav class="side-menu" id="sideMenu">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <button class="close-btn" id="closeMenuBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="menu-list">
+            <li><a href="#home"><i class="fas fa-home"></i> Início</a></li>
+            <li><a href="#produtos"><i class="fas fa-box"></i> Produtos</a></li>
+            <li><a href="#sobre"><i class="fas fa-info-circle"></i> Sobre</a></li>
+            <li><a href="#contato"><i class="fas fa-phone"></i> Contato</a></li>
+        </ul>
+        <div class="menu-footer">
+            <a href="https://wa.me/5588992168480" class="whatsapp-link">
+                <i class="fab fa-whatsapp"></i> (88) 9 9216-8480
+            </a>
+            <a href="https://instagram.com/glimports.ce" class="instagram-link">
+                <i class="fab fa-instagram"></i> @glimports.ce
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Perfumes Importados</h1>
+            <p>Fragrâncias exclusivas de alta qualidade</p>
+            <a href="#produtos" class="btn-primary">Ver Produtos</a>
+        </div>
+    </section>
+
+    <!-- Filtros e Busca -->
+    <section class="filters" id="produtos">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar produtos...">
+        </div>
+        
+        <div class="category-filters" id="categoryFilters">
+            <button class="filter-btn active" data-category="all">
+                <i class="fas fa-th"></i> Todos
+            </button>
+        </div>
+    </section>
+
+    <!-- Lista de Produtos -->
+    <section class="products-section">
+        <div class="products-grid" id="productsGrid">
+            <!-- Produtos serão carregados aqui -->
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="about-section" id="sobre">
+        <h2>Sobre a GL Imports</h2>
+        <p>Especializada em perfumes importados de alta qualidade, trazendo para você as melhores fragrâncias do mercado internacional.</p>
+        
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-star"></i>
+                <h3>Produtos Originais</h3>
+                <p>Garantia de autenticidade</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-truck"></i>
+                <h3>Entrega Rápida</h3>
+                <p>Entregamos em Russas-CE</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Compra Segura</h3>
+                <p>Seu pedido protegido</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="contact-section" id="contato">
+        <h2>Fale Conosco</h2>
+        <div class="contact-info">
+            <a href="https://wa.me/5588992168480" class="contact-item">
+                <i class="fab fa-whatsapp"></i>
+                <span>(88) 9 9216-8480</span>
+            </a>
+            <a href="https://instagram.com/glimports.ce" class="contact-item">
+                <i class="fab fa-instagram"></i>
+                <span>@glimports.ce</span>
+            </a>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Tv. Cel. José Viêira, 217<br>Centro, Russas - CE</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrinho Lateral -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Meu Carrinho</h3>
+            <button class="close-btn" id="closeCartBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Itens do carrinho -->
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">R$ 0,00</span>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn">
+                Finalizar Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de Produto -->
+    <div class="modal-overlay" id="productModalOverlay"></div>
+    <div class="modal" id="productModal">
+        <button class="modal-close" id="closeProductModal">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="modal-content">
+            <div class="product-image-container">
+                <img id="modalProductImage" src="" alt="">
+            </div>
+            
+            <div class="product-info">
+                <span class="product-category" id="modalProductCategory"></span>
+                <h2 id="modalProductName"></h2>
+                <p id="modalProductDescription"></p>
+                
+                <div class="product-price-section">
+                    <span class="product-price" id="modalProductPrice"></span>
+                    <span class="product-stock" id="modalProductStock"></span>
+                </div>
+                
+                <button class="btn-add-cart" id="modalAddToCart">
+                    <i class="fas fa-shopping-cart"></i> Adicionar ao Carrinho
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Checkout -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h3>Finalizar Pedido</h3>
+                <button class="close-btn" id="closeCheckoutBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="checkoutForm" class="checkout-form">
+                <div class="form-group">
+                    <label>Nome Completo *</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>WhatsApp *</label>
+                    <input type="tel" id="customerPhone" placeholder="(88) 9 9999-9999" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Tipo de Entrega *</label>
+                    <select id="deliveryType" required>
+                        <option value="">Selecione...</option>
+                        <option value="delivery">Entrega</option>
+                        <option value="pickup">Retirada na Loja</option>
+                    </select>
+                </div>
+                
+                <div id="addressFields" style="display: none;">
+                    <div class="form-group">
+                        <label>Endereço *</label>
+                        <input type="text" id="customerAddress">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Número *</label>
+                            <input type="text" id="customerNumber">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>CEP *</label>
+                            <input type="text" id="customerCep" placeholder="00000-000">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Bairro *</label>
+                        <input type="text" id="customerNeighborhood">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Ponto de Referência</label>
+                        <input type="text" id="customerReference">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Forma de Pagamento *</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Selecione...</option>
+                        <option value="pix">PIX</option>
+                        <option value="dinheiro">Dinheiro</option>
+                        <option value="cartao">Cartão</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Observações</label>
+                    <textarea id="customerNotes" rows="3"></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="fab fa-whatsapp"></i> Enviar Pedido via WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

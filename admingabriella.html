@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Painel Admin - GL Imports</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-box">
+            <img src="logo.png" alt="GL Imports" class="login-logo">
+            <h2>Painel Administrativo</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Usuário</label>
+                    <input type="text" id="loginUser" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="loginPass" required>
+                </div>
+                <button type="submit" class="btn-login">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Painel Admin -->
+    <div class="admin-panel" id="adminPanel" style="display: none;">
+        <!-- Header -->
+        <header class="admin-header">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 id="pageTitle">Dashboard</h1>
+            <button class="btn-logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </header>
+
+        <!-- Menu Lateral -->
+        <nav class="admin-menu" id="adminMenu">
+            <div class="menu-header">
+                <img src="logo.png" alt="GL Imports">
+                <span>GL Imports</span>
+            </div>
+            <ul class="menu-list">
+                <li><a href="#" data-page="dashboard" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="#" data-page="products"><i class="fas fa-box"></i> Produtos</a></li>
+                <li><a href="#" data-page="categories"><i class="fas fa-tags"></i> Categorias</a></li>
+                <li><a href="#" data-page="stock"><i class="fas fa-warehouse"></i> Estoque</a></li>
+            </ul>
+        </nav>
+
+        <!-- Conteúdo -->
+        <main class="admin-content">
+            <!-- Dashboard -->
+            <div class="page-content active" id="dashboardPage">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-box"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalProducts">0</span>
+                            <span class="stat-label">Produtos</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-tags"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalCategories">0</span>
+                            <span class="stat-label">Categorias</span>
+                        </div>
+                    </div>
+                    <div class="stat-card alert">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="lowStock">0</span>
+                            <span class="stat-label">Estoque Baixo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produtos -->
+            <div class="page-content" id="productsPage">
+                <button class="btn-add" id="addProductBtn">
+                    <i class="fas fa-plus"></i> Novo Produto
+                </button>
+                <div class="products-list" id="productsList"></div>
+            </div>
+
+            <!-- Categorias -->
+            <div class="page-content" id="categoriesPage">
+                <button class="btn-add" id="addCategoryBtn">
+                    <i class="fas fa-plus"></i> Nova Categoria
+                </button>
+                <div class="categories-list" id="categoriesList"></div>
+            </div>
+
+            <!-- Estoque -->
+            <div class="page-content" id="stockPage">
+                <div class="form-group">
+                    <label>Filtrar por Categoria</label>
+                    <select id="stockCategoryFilter">
+                        <option value="all">Todas as Categorias</option>
+                    </select>
+                </div>
+                <div class="stock-list" id="stockList"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Produto -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="productModalTitle">Novo Produto</h3>
+                <button class="btn-close" onclick="closeModal('productModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label>Nome *</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label>Descrição *</label>
+                    <textarea id="productDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Preço *</label>
+                        <input type="number" id="productPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Estoque *</label>
+                        <input type="number" id="productStock" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Categoria *</label>
+                    <select id="productCategory" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Imagem</label>
+                    <input type="file" id="productImage" accept="image/*">
+                    <div id="imagePreview"></div>
+                </div>
+                <button type="submit" class="btn-submit">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Categoria -->
+    <div class="modal" id="categoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="categoryModalTitle">Nova Categoria</h3>
+                <button class="btn-close" onclick="closeModal('categoryModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="categoryForm">
+                <input type="hidden" id="categoryId">
+                <div class="form-group">
+                    <label>Nome *</label>
+                    <input type="text" id="categoryName" required>
+                </div>
+                <button type="submit" class="btn-submit">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Editar Estoque -->
+    <div class="modal" id="stockModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Estoque</h3>
+                <button class="btn-close" onclick="closeModal('stockModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="stockForm">
+                <input type="hidden" id="stockProductId">
+                <div class="form-group">
+                    <label>Produto</label>
+                    <input type="text" id="stockProductName" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Estoque Atual</label>
+                    <input type="number" id="stockCurrentValue" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Novo Estoque *</label>
+                    <input type="number" id="stockNewValue" required min="0">
+                </div>
+                <button type="submit" class="btn-submit">Atualizar Estoque</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="admin-script.js"></script>
+</body>
+</html>
